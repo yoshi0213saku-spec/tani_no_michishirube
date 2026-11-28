@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷の道しるべ ― 甲州から谷へ　街道ものがたり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101826; --bg2:#152033; --ink:#f1ebdc; --sub:#a9b5c4;
+    --gold:#e2b765; --line:#2b3b54; --card:#18233a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg,#17233a,#0b111b);
+    font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif;
+    line-height:1.9; -webkit-text-size-adjust:100%; min-height:100vh;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:18px 18px 170px}
+  .back{
+    display:inline-block; font-size:16px; color:var(--ink); text-decoration:none;
+    border:1px solid var(--line); border-radius:30px; padding:8px 20px; background:rgba(0,0,0,.35);
+  }
+  /* 本の表紙 */
+  .book{position:relative; width:min(66vw,320px); aspect-ratio:15/21; margin:26px auto 8px}
+  .book .edge{position:absolute; top:2%; left:-3.5%; width:5%; height:96%;
+    background:repeating-linear-gradient(90deg,#d8cfbd 0 1px,#a99f8c 1px 2px); border-radius:3px 0 0 3px;
+    box-shadow:-2px 4px 10px rgba(0,0,0,.5)}
+  .book .cover{position:absolute; inset:0; border-radius:6px 3px 3px 6px; overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.6)}
+  .book .cover img{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover}
+  .book .spine{position:absolute; top:0; bottom:0; left:0; width:7%;
+    background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.18) 45%,rgba(0,0,0,.25))}
+  .book .vt{position:absolute; top:7%; right:12%; writing-mode:vertical-rl; color:#f3ead6;
+    font-size:min(10.5vw,52px); letter-spacing:.12em; line-height:1; text-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .book .vsub{position:absolute; top:8.5%; right:30%; writing-mode:vertical-rl; color:#e3d6c0;
+    font-size:min(3.6vw,17px); letter-spacing:.32em; padding-right:.6em; border-right:1px solid rgba(243,234,214,.55);
+    line-height:1}
+  .book .author{position:absolute; left:12%; bottom:6%; color:#f3ead6; font-weight:700;
+    font-size:min(4.6vw,22px); letter-spacing:.2em; text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .book .author span{margin-right:1.2em}
+  .series{text-align:center; color:var(--gold); font-weight:700; letter-spacing:.3em; margin-top:26px; font-size:17px}
+  h1{text-align:center; font-size:min(7vw,32px); margin:4px 0 0; letter-spacing:.08em; font-weight:700; white-space:nowrap}
+  .subtitle{text-align:center; color:var(--sub); font-size:17px; letter-spacing:.08em}
+  .desc{font-size:17px; margin:18px 0 22px; line-height:2}
+  .playall{
+    display:block; width:100%; margin:0 0 24px; padding:16px; font-size:18px; font-family:inherit; font-weight:700;
+    background:linear-gradient(180deg,#e2b264,#c98d3e); color:#2a1d10; border:none; border-radius:40px; letter-spacing:.12em;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .list{list-style:none; margin:0 0 26px; padding:0}
+  .list li{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    margin-bottom:10px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer;
+  }
+  .list li.now{border-color:var(--gold)}
+  .list .no{font-size:14px; color:var(--gold); min-width:56px}
+  .list .ttl{flex:1; font-size:17px}
+  .list .mark{font-size:13px; color:var(--gold); visibility:hidden}
+  .list li.now .mark{visibility:visible}
+  article{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 20px; margin-bottom:20px; scroll-margin-top:12px; overflow:hidden}
+  .epimg{display:block; width:calc(100% + 40px); margin:-22px -20px 16px; aspect-ratio:16/10; object-fit:cover}
+  article h2{font-size:20px; margin:0 0 4px; font-weight:600}
+  article .era{font-size:14px; color:var(--sub); margin-bottom:12px}
+  article p{margin:0 0 1em; font-size:17px; text-indent:1em; line-height:2.2}
+  article p.q{text-indent:0}
+  article rt{font-size:.55em; color:var(--sub)}
+  article.now{border-color:var(--gold)}
+  .readbtn{
+    font-family:inherit; font-size:15px; padding:6px 16px; border-radius:18px;
+    border:1px solid var(--gold); background:transparent; color:var(--gold); margin-bottom:12px;
+  }
+  footer{font-size:13px; color:var(--sub); text-align:center; margin-top:28px; line-height:1.9}
+  footer .back{margin-top:16px}
+  .player{
+    position:fixed; left:0; right:0; bottom:0; background:rgba(12,18,30,.96);
+    border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .player .in{max-width:680px; margin:0 auto}
+  .player .now-ttl{font-size:14px; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink)}
+  .player .ctrl{display:flex; align-items:center; gap:10px}
+  .player button{
+    font-family:inherit; font-size:18px; width:46px; height:40px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+  }
+  .player button.main{background:var(--gold); color:#1b1608; border:none; width:58px}
+  .player input[type=range]{flex:1; accent-color:var(--gold)}
+  .player .time{font-size:12px; color:var(--sub); min-width:76px; text-align:right}
+  .player .msg{font-size:12px; color:var(--gold); min-height:1em}
+  .volnav{display:flex; justify-content:space-between; gap:10px; margin:26px 0 6px}
+  .volnav a{flex:1; text-align:center; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:24px; padding:10px 6px; background:rgba(0,0,0,.3); font-size:15px}
+  .volnav a.off{visibility:hidden}
+  .nextvol{display:none; text-align:center; margin:0 0 24px}
+  .nextvol a{display:inline-block; color:#2a1d10; background:var(--gold); border-radius:30px; padding:12px 28px; text-decoration:none; font-weight:700; letter-spacing:.1em}
+
+  .player .head{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .player .head .now-ttl{flex:1; min-width:0; margin-bottom:0}
+  .player button.sm{width:auto; height:32px; padding:0 10px; font-size:13px; white-space:nowrap}
+  .player button.sm[aria-pressed="true"]{border-color:var(--gold); color:var(--gold)}
+
+  article p{transition:background-color .6s}
+  article p.cur{background:rgba(226,183,101,.10); border-radius:6px; box-shadow:0 0 0 6px rgba(226,183,101,.10)}
+
+  .back,.playall,.readbtn,.player button,.player .msg,.player .time,.list .no,.list .mark,.volnav a,.nextvol a{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+  .book .cover img{transition:opacity .5s}
+  .book .cover img.fade{opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../roudoku_riaru_hondana/">‹ 本棚にもどす</a>
+
+  <div class="book" aria-label="谷の道しるべの表紙">
+    <div class="edge"></div>
+    <div class="cover"><img id="coverimg" src="images/cover_1.png" alt="谷の道しるべの表紙"></div>
+  </div>
+
+  <div class="series">朗読帖　第九冊</div>
+  <h1>谷の道しるべ</h1>
+  <div class="subtitle">甲州から谷へ ― 街道ものがたり<br>「はじめに」と全五話</div>
+
+  <p class="desc">江戸のころ、甲州から信州の佐久へ荷を運んだ佐久往還。その街道から南相木の谷へ分かれる道に、一本の石の道しるべが立っていました。若い馬方、名主と石工、峠の茶屋の女主人、薬売り。道しるべの前を行き来した人びとの、五つの物語です。</p>
+
+  <button class="playall" id="playall">▶ 本をひらいて　読む・聞く</button>
+
+  <ul class="list" id="list"></ul>
+
+  <div id="texts"></div>
+
+  <div class="nextvol" id="nextvol"><a href="../roudoku_riaru_hondana/">全五話を聞き終えました　‹ 本棚にもどす</a></div>
+
+  <footer>
+    この物語は、佐久往還（佐久甲州街道）の歴史をもとにした創作です。<br>
+    登場人物と出来事はすべて架空のものです。<br>
+    <a class="back" href="../roudoku_riaru_hondana/">‹ 本棚にもどす</a>
+  </footer>
+</div>
+
+<div class="player">
+  <div class="in">
+    <div class="head">
+      <div class="now-ttl" id="nowttl">「本をひらいて　読む・聞く」で続けて聞けます</div>
+      <button class="sm" id="sleep" aria-label="おやすみタイマー" aria-pressed="false">☾ タイマー</button>
+      <button class="sm" id="cont" aria-label="続けて再生" aria-pressed="true">連続</button>
+    </div>
+    <div class="ctrl">
+      <button id="prev" aria-label="前の話">⏮</button>
+      <button id="play" class="main" aria-label="再生">▶</button>
+      <button id="next" aria-label="次の話">⏭</button>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+let EPISODES = [{"no": "はじめに", "title": "街道と道しるべのこと", "era": "", "audio": "audio/00_hajimeni.mp3", "cover": "images/cover_1.png", "html": "<p class=\"q\">「谷の道しるべ　甲州から谷へ　街道ものがたり」。はじめに。</p><p>甲州街道の<ruby>韮崎<rt>にらさき</rt></ruby>の宿から、<ruby>八ヶ岳<rt>やつがたけ</rt></ruby>のふもとをまわって、信州佐久の<ruby>岩村田<rt>いわむらだ</rt></ruby>へ。およそ十八里、七十キロあまりの道がありました。甲州では<ruby>佐久往還<rt>さくおうかん</rt></ruby>、信州では<ruby>佐久甲州往還<rt>さくこうしゅうおうかん</rt></ruby>と呼ばれた道です。</p><p>戦国のころ、武田氏は、けわしい坂の少ないこの道を、信濃へ攻め入るための道として使いました。江戸の世になると、甲州街道と<ruby>中山道<rt>なかせんどう</rt></ruby>を結ぶ<ruby>脇往還<rt>わきおうかん</rt></ruby>として整えられます。<ruby>若神子<rt>わかみこ</rt></ruby>、<ruby>長沢<rt>ながさわ</rt></ruby>、そして信州に入って<ruby>平沢<rt>ひらさわ</rt></ruby>、<ruby>海ノ口<rt>うみのくち</rt></ruby>、<ruby>海尻<rt>うみじり</rt></ruby>。宿場ごとに馬をかえ、荷物を次の宿へと送りつぐ、<ruby>継ぎ立て<rt>つぎたて</rt></ruby>のしくみがありました。</p><p>佐久へは、塩や茶、綿、たばこ、油、魚。甲州へは、雑穀や麻、紙、そば粉、<ruby>繭<rt>まゆ</rt></ruby>、材木。暮らしに欠かせない品々が、馬の背にゆられて行き来しました。善光寺参りや伊勢参りの旅人も、この道を歩きました。</p><p>けれども、平沢と海ノ口のあいだに広がる<ruby>野辺山<rt>のべやま</rt></ruby>の原は、十二キロほども人家のない荒れ野で、街道いちばんの難所でした。冬には、雪の中で行き倒れる旅人もいたといいます。そのため、原には旅人を助ける茶屋が置かれ、<ruby>天保<rt>てんぽう</rt></ruby>のころには「お助け小屋」と呼ばれる茶屋も建てられました。</p><p><ruby>南相木<rt>みなみあいき</rt></ruby>の谷は、この街道から山あいへ分け入ったところにあります。谷の人びとにとっても、街道は、外の世界へつながる道でした。</p><p>江戸のころ、街道の分かれ道には、行き先を刻んだ石の道しるべが建てられました。いまも道ばたに、<ruby>苔<rt>こけ</rt></ruby>むした道しるべが、ひっそりと残っています。</p><p>この物語は、こうした街道の歴史をもとにした創作です。街道から南相木の谷へ分かれる道に立つ、一本の道しるべ。その前を行き来した人びとを描きました。登場する人物と道しるべは、すべて架空のものです。</p><p>第一話「鈴の音」。第二話「石に刻む」。第三話「峠の茶屋」。第四話「<ruby>背負い荷<rt>しょいに</rt></ruby>」。第五話「道はつづく」。</p><p>五つの話を、どうぞお聞きください。</p>"}, {"no": "第一話", "title": "鈴の音", "era": "江戸のころ　春", "audio": "audio/01_suzu_none.mp3", "cover": "images/cover_1.png", "html": "<p>第一話。鈴の音。</p><p><ruby>与吉<rt>よきち</rt></ruby>が<ruby>馬方<rt>うまかた</rt></ruby>になったのは、十六の春でした。</p><p class=\"q\">「いいか、与吉。峠では、馬の鈴をよく聞け。鈴が鳴っているうちは、馬もおまえも、ちゃんと歩いている」</p><p>そう言ったのは、おやじでした。おやじは長いあいだ、<ruby>若神子<rt>わかみこ</rt></ruby>から信州へ荷を運んできた馬方です。けれども、この冬に足を痛めて、もう遠くへは行けません。</p><p>与吉の馬は、<ruby>栗毛<rt>くりげ</rt></ruby>の「はやて」。背中には、甲州の塩を<ruby>二俵<rt>にひょう</rt></ruby>。まだ暗いうちに家を出ると、はやての首の鈴が、ちりん、ちりんと鳴りました。</p><p>道は、だんだん上りになります。左手には<ruby>八ヶ岳<rt>やつがたけ</rt></ruby>。山のはだには、まだ白い雪が残っていました。</p><p>昼すぎ、<ruby>野辺山<rt>のべやま</rt></ruby>の原に出たころです。急に空が暗くなり、冷たい風がふきつけてきました。春の雪です。目の前が、あっというまに白くなりました。</p><p>道が見えない。どっちへ行けばいいのか、わからない。与吉の胸は、どきどきと鳴りました。</p><p>そのとき、ちりん、と鈴が鳴りました。はやてが、ゆっくりと歩きだしたのです。</p><p>与吉は<ruby>手綱<rt>たづな</rt></ruby>をにぎりしめ、はやての横を歩きました。はやては何度も、この道をおやじと通っています。雪の中でも、ひづめが道をおぼえていました。</p><p>ちりん、ちりん。</p><p>鈴の音だけが、白い世界の中で、たしかに聞こえていました。</p><p>どれくらい歩いたでしょう。雪がやみ、ふっと前が明るくなりました。下り坂の先に、<ruby>千曲川<rt>ちくまがわ</rt></ruby>の谷が見えます。</p><p>坂を下りきった分かれ道に、何かが立っていました。近づいてみると、それは一本の石の柱でした。</p><p class=\"q\">「右　さく道　左　あいき道」</p><p><ruby>苔<rt>こけ</rt></ruby>がうっすらとついた石に、そう刻まれていました。</p><p>与吉は、その石の前で、はやての首をなでました。</p><p class=\"q\">「ありがとな、はやて」</p><p>はやては鼻をならし、ちりん、と鈴をひとつ鳴らしました。</p><p>その夜、宿の囲炉裏ばたで、与吉は道しるべのことを、宿の主人にたずねました。</p><p class=\"q\">「ああ、あの石かね。あれはな、谷の衆が、ずっとむかしに建てたもんだ」</p><p>主人は、火をかきたてながら、ゆっくりと話しはじめました。</p>"}, {"no": "第二話", "title": "石に刻む", "era": "それより、ずっと前　秋", "audio": "audio/02_ishi_ni_kizamu.mp3", "cover": "images/cover_2.png", "html": "<p>第二話。石に刻む。</p><p>それは、与吉が生まれるより、ずっと前のことです。</p><p><ruby>南相木<rt>みなみあいき</rt></ruby>の谷の<ruby>名主<rt>なぬし</rt></ruby>、<ruby>喜兵衛<rt>きへえ</rt></ruby>には、ずっと気にかけていることがありました。</p><p>街道から谷へ入る分かれ道には、何の目じるしもありません。そのため、谷へ来る旅人や行商人が、何度も道をまちがえるのです。冬には、道に迷った旅の人が、雪の中で動けなくなったこともありました。</p><p class=\"q\">「あそこに、道しるべを建てよう」</p><p>喜兵衛が寄り合いでそう言うと、村の衆はうなずきました。</p><p class=\"q\">「石なら、沢の上にいいのがある」</p><p class=\"q\">「運ぶのは、若い衆でやればいい」</p><p>秋の取り入れがすむと、男たちは沢へ入りました。かたくて、きめのこまかい青い石を選び、丸太にのせて、少しずつ運びおろしました。</p><p>文字を刻むのは、となり村の<ruby>石工<rt>いしく</rt></ruby>、<ruby>源三<rt>げんぞう</rt></ruby>です。ふだんは無口な男でした。</p><p class=\"q\">「何と刻みやしょう」</p><p class=\"q\">「右は佐久への道、左は相木への道。それを、だれが見てもわかるように」</p><p>喜兵衛が紙に書いた文字を、源三は、しばらくじっと見ていました。</p><p class=\"q\">「漢字より、かなのほうがいい。字の読めねえ人も、旅にはおおぜいいるでな」</p><p>こうして文字は、「右　さく道　左　あいき道」と決まりました。</p><p>源三は、分かれ道のわきに小屋をかけて、のみをふるいました。</p><p>かん、かん、かん。</p><p>石を打つ音が、谷にひびきます。日がくれると、喜兵衛がちょうちんを持って、そばにすわりました。源三は、その明かりをたよりに、最後の一字を刻みつづけました。</p><p>夜がしらじらと明けるころ、源三は、のみを置きました。</p><p class=\"q\">「できやした」</p><p>朝の光の中に、刻まれたばかりの文字が、くっきりとうかびあがっていました。</p><p>村の衆が集まってきて、みんなで石を立てました。根もとに土をかため、まわりに小石をならべました。</p><p>喜兵衛は石に手をあてて、静かに言いました。</p><p class=\"q\">「ここを通るすべての人が、無事に行きつけますように」</p><p>源三は何も言わず、ただ一度、深く頭を下げました。</p><p>それから長い年月、道しるべは、その分かれ道に立ちつづけることになります。雨の日も、雪の日も。そこを通る、たくさんの人を見おくりながら。</p>"}, {"no": "第三話", "title": "峠の茶屋", "era": "冬", "audio": "audio/03_touge_no_chaya.mp3", "cover": "images/cover_3.png", "html": "<p>第三話。峠の茶屋。</p><p>峠の上に、一けんの小さな茶屋がありました。</p><p>茶屋を守っているのは、おかつという女の人です。つれあいを早くになくしてから、もう二十年あまり、一人でこの茶屋をきりもりしてきました。</p><p>朝、おかつは、まだ暗いうちに起きて、囲炉裏に火をおこします。大きな鉄びんで湯をわかし、そば粉をこねて、おやきの用意をします。</p><p>やがて遠くから、ちりん、ちりんと、鈴の音が聞こえてきます。</p><p class=\"q\">「おや、来なすったね」</p><p>甲州から荷を運んでくる、<ruby>馬方<rt>うまかた</rt></ruby>たちです。</p><p class=\"q\">「おかつさん、湯を一ぱいたのむよ」</p><p class=\"q\">「はいはい。寒かったろうに」</p><p>馬方たちは囲炉裏ばたで手をあぶり、熱い湯をすすります。ぱち、ぱちと火がはぜ、たちのぼる湯気が、ひえた顔をつつみます。</p><p>茶屋には、いろいろな人が立ちよりました。</p><p><ruby>善光寺<rt>ぜんこうじ</rt></ruby>へお参りに行くという、白い着物の<ruby>巡礼<rt>じゅんれい</rt></ruby>の老夫婦。</p><p>江戸から来たという、書物をかついだ旅の学者。</p><p>甲州の<ruby>市<rt>いち</rt></ruby>へ、まゆを売りに行く、信州の娘たち。</p><p>おかつは、峠をはなれたことがありません。けれども、ここにいると、遠い町の話が、いくらでも耳に入ってきました。</p><p class=\"q\">「江戸ではね、おかつさん、夜でも町に明かりがついているんだよ」</p><p class=\"q\">「<ruby>甲府<rt>こうふ</rt></ruby>のお城は、それは大きなもんさ」</p><p>おかつは、うなずきながら、おやきをひっくり返します。</p><p>ある冬の日のことです。若い馬方が、青い顔をして茶屋にかけこんできました。</p><p class=\"q\">「下の分かれ道で、旅の人が雪にうもれて……」</p><p>おかつは、すぐに綿入れをつかんで、外へとびだしました。</p><p>馬方といっしょに坂をかけおりると、道しるべのかげに、一人の男がうずくまっていました。石が風をさえぎって、男をまもっていたのです。</p><p>茶屋へつれ帰り、囲炉裏のそばに寝かせると、男はやがて目をさましました。</p><p class=\"q\">「あの石がなかったら、わしはどこへ歩いていたか……」</p><p>男は、谷の村へ薬を売りに行く、行商人でした。</p><p>おかつは、熱いおかゆを、男の前に置きました。</p><p class=\"q\">「さあ、おあがり。道しるべが、あんたを、ここへよこしたんだよ」</p><p>外では、雪がしんしんと、ふりつづいていました。</p>"}, {"no": "第四話", "title": "背負い荷", "era": "春", "audio": "audio/04_shoi_ni.mp3", "cover": "images/cover_4.png", "html": "<p>第四話。<ruby>背負い荷<rt>しょいに</rt></ruby>。</p><p>雪の日に助けられた、あの行商人の名は、<ruby>清六<rt>せいろく</rt></ruby>といいました。</p><p>甲州の町に住み、背中に大きな荷を負って、信州の山の村をまわる薬売りです。</p><p>春になると、清六は、また峠をこえてやってきました。茶屋のおかつには、甲州のあめを、ひとつつみ。</p><p class=\"q\">「おかげさまで、この通り、<ruby>達者<rt>たっしゃ</rt></ruby>でございます」</p><p>そして坂を下り、あの道しるべの前に立ちました。</p><p class=\"q\">「右　さく道　左　あいき道」</p><p>清六は、石に向かって手を合わせると、左の道へ折れていきました。</p><p>谷へ入る道は、細く、けわしい道です。片がわは山、片がわは沢。ごうごうと、水の音がひびきます。清六は重い荷をゆすりあげ、一歩一歩、ふみしめて歩きました。</p><p>半日歩いて、ようやく谷の村が見えてきました。わらぶき屋根から、白いけむりがのぼっています。</p><p class=\"q\">「薬屋さんが来たぞう」</p><p>子どもたちが、走ってむかえに来ました。</p><p>清六の荷の中には、いろいろなものが入っています。腹いたの薬、きず薬、熱さまし。それから、塩、ぬい針、もめんの糸。そして、町のうわさ話。</p><p>家々をまわると、村の人たちは、清六を囲炉裏ばたにまねきました。</p><p class=\"q\">「江戸では、いま、どんなことがはやっているんだね」</p><p class=\"q\">「甲州の米は、ことしは、よくとれたかね」</p><p>清六の話を、だれもが、目をかがやかせて聞きました。山にかこまれた谷の村にとって、清六は、外の世界をとどけてくれる人だったのです。</p><p>帰りの朝。清六の荷は、来たときよりも、重くなっていました。</p><p>谷の炭、麻の糸、干したきのこ。村の人たちが、薬のお代のかわりに持たせてくれたものです。</p><p class=\"q\">「また、秋に来ておくれ」</p><p class=\"q\">「へい、かならず」</p><p>清六は、ふたたび細い道をのぼり、分かれ道へもどってきました。道しるべの前で荷を下ろし、ひと息つきます。</p><p>そのとき、坂の上から、ちりん、ちりんと、鈴の音が聞こえてきました。</p><p><ruby>栗毛<rt>くりげ</rt></ruby>の馬をひいた、若い馬方です。</p><p class=\"q\">「やあ、精が出るね」</p><p class=\"q\">「そちらこそ」</p><p>二人は<ruby>会釈<rt>えしゃく</rt></ruby>をかわし、それぞれの道へ。</p><p>道しるべは、だまって、二人を見おくっていました。</p>"}, {"no": "第五話", "title": "道はつづく", "era": "五十年あまりのち　秋", "audio": "audio/05_michi_wa_tsuzuku.mp3", "cover": "images/cover_5.png", "html": "<p>第五話。道はつづく。</p><p>それから、五十年あまりの月日が、ながれました。</p><p>与吉は、すっかり<ruby>白髪<rt>しらが</rt></ruby>のおじいさんになっていました。馬方の仕事は、とうに息子にゆずり、いまは甲州の家で、畑をたがやして暮らしています。</p><p>ある秋の日。与吉は、十になる孫の<ruby>太一<rt>たいち</rt></ruby>をつれて、ひさしぶりに峠をこえることにしました。</p><p class=\"q\">「じいちゃん、どこまで行くの」</p><p class=\"q\">「むかし、じいちゃんが歩いた道をな、太一にも見せておきたいんだ」</p><p>二人は、ゆっくりと坂をのぼりました。<ruby>八ヶ岳<rt>やつがたけ</rt></ruby>の山はだは、赤や黄色に色づいています。すすきの穂が風にゆれて、さわさわと鳴りました。</p><p>峠の茶屋は、もうありませんでした。おかつさんがなくなってから、あとをつぐ人もいなかったのです。それでも、囲炉裏のあったあたりには、黒くすすけた石が、いくつか残っていました。</p><p class=\"q\">「ここでな、じいちゃんは、熱い湯をのませてもらったんだ」</p><p>与吉は、石の上に、そっと手を置きました。</p><p>坂を下ると、あの分かれ道です。</p><p>道しるべは、むかしと同じ場所に立っていました。けれども<ruby>苔<rt>こけ</rt></ruby>はすっかり厚くなり、文字は、ずいぶんうすくなっています。</p><p>与吉はしゃがみこんで、指で文字をなぞりました。</p><p class=\"q\">「右　さく道　左　あいき道」</p><p class=\"q\">「じいちゃん、なんて書いてあるの」</p><p class=\"q\">「右へ行けば佐久、左へ行けば<ruby>相木<rt>あいき</rt></ruby>の谷だ。この石はな、何十年も、何百人もの人に、道を教えてきたんだよ」</p><p>与吉は、目をとじました。</p><p>はやての鈴の音。おかつさんの囲炉裏の火。すれちがった薬売りの、大きな背負い荷。この道を歩いた人たちの顔が、つぎつぎと、うかんでは消えていきます。</p><p>太一は、じいちゃんの顔を、ふしぎそうに見上げました。それから、道しるべのまわりの落ち葉を、小さな手で、ていねいにはらいはじめました。</p><p>与吉は、それを見て、目を細めました。</p><p>夕日が、谷のほうへかたむいていきます。左の道の先から、炭焼きのけむりが、ひとすじ、のぼっていました。</p><p class=\"q\">「さあ、帰ろうか」</p><p>二人は手をつないで、来た道をもどっていきます。</p><p>その後ろすがたを、道しるべは、静かに見おくっていました。</p><p>道は、今日も、つづいています。</p>"}];
+let NEXT_MSG = '全五話を聞き終えました。ありがとうございました';
+
+const audio = document.getElementById('audio');
+const list = document.getElementById('list');
+const texts = document.getElementById('texts');
+const playBtn = document.getElementById('play');
+const seek = document.getElementById('seek');
+const timeEl = document.getElementById('time');
+const nowttl = document.getElementById('nowttl');
+const msg = document.getElementById('msg');
+let cur = -1;
+let continuous = true;
+
+
+EPISODES.forEach((ep,i)=>{
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="no">${ep.no}</span><span class="ttl">${ep.title}</span><span class="mark">♪ 再生中</span>`;
+  li.onclick = ()=>{ load(i,true); };
+  list.appendChild(li);
+
+  const art = document.createElement('article');
+  art.id = 'ep'+i;
+  art.innerHTML = `<h2>${ep.no}　${ep.title}</h2>${ep.era?`<div class="era">${ep.era}</div>`:''}<button class="readbtn">▶ この話を聞く</button>${ep.html}`;
+  art.querySelector('.readbtn').onclick = ()=>{ load(i,true); };
+  texts.appendChild(art);
+});
+
+function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
+
+function mark(){
+  [...list.children].forEach((li,i)=>li.classList.toggle('now',i===cur));
+  [...texts.children].forEach((a,i)=>a.classList.toggle('now',i===cur));
+}
+
+const coverImg=document.getElementById('coverimg');
+function setCover(src){
+  if(coverImg.getAttribute('src')===src) return;
+  coverImg.classList.add('fade');
+  setTimeout(()=>{ coverImg.src=src; coverImg.onload=()=>coverImg.classList.remove('fade'); },350);
+}
+function load(i, autoplay){
+  if(i<0 || i>=EPISODES.length) return;
+  try{audio.volume=1}catch(e){}
+  cur = i;
+  msg.textContent = '';
+  audio.src = EPISODES[i].audio;
+  nowttl.textContent = EPISODES[i].no + '　' + EPISODES[i].title;
+  setCover(EPISODES[i].cover);
+  mark();
+  document.getElementById('ep'+i).scrollIntoView({behavior:'smooth', block:'start'});
+  if(autoplay){ audio.play().catch(()=>{}); }
+}
+
+document.getElementById('playall').onclick = ()=>{ load(0,true); };
+playBtn.onclick = ()=>{
+  if(cur<0){ load(0,true); return; }
+  if(audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById('prev').onclick = ()=>{ load(Math.max(0,cur-1),true); };
+document.getElementById('next').onclick = ()=>{ if(cur<EPISODES.length-1) load(cur+1,true); };
+
+audio.addEventListener('play', ()=>{ playBtn.textContent='⏸'; });
+audio.addEventListener('pause', ()=>{ playBtn.textContent='▶'; });
+audio.addEventListener('timeupdate', ()=>{
+  if(audio.duration){ seek.value = audio.currentTime/audio.duration*100; }
+  timeEl.textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration);
+});
+seek.addEventListener('input', ()=>{ if(audio.duration) audio.currentTime = seek.value/100*audio.duration; });
+audio.addEventListener('ended', ()=>{
+  if(SLEEP[sleepIdx]===-1){ resetSleep(); playBtn.textContent='▶'; msg.textContent='おやすみなさい'; return; }
+  if(continuous && cur < EPISODES.length-1){ load(cur+1,true); }
+  else { playBtn.textContent='▶'; nowttl.textContent=NEXT_MSG; document.getElementById('nextvol').style.display='block'; }
+});
+audio.addEventListener('error', ()=>{
+  if(cur>=0) msg.textContent = 'この話の音声はまだ入っていません（' + EPISODES[cur].audio + '）';
+});
+
+/* ---- 連続（谷にひびくと同じ） ---- */
+document.getElementById('cont').onclick=function(){
+  continuous=!continuous; this.setAttribute('aria-pressed',continuous);
+  msg.textContent=continuous?'終わったら次の話へ進みます':'一話ずつ止まります';
+};
+
+/* ---- おやすみタイマー（谷にひびくと同じ：押すたびに 15分→20分→30分→この話まで→切） ---- */
+const SLEEP=[0,15,20,30,-1];
+let sleepIdx=0, deadline=null, fading=null;
+const sleepBtn=document.getElementById('sleep');
+function resetSleep(){ sleepIdx=0; deadline=null; showSleep(); }
+function showSleep(){
+  const m=SLEEP[sleepIdx]; sleepBtn.setAttribute('aria-pressed',m!==0);
+  sleepBtn.textContent=m===0?'☾ タイマー':m===-1?'☾ この話まで':'☾ 残り'+fmt(Math.max(0,deadline-Date.now())/1000);
+}
+function checkSleep(){
+  if(!deadline||fading) return;
+  if(Date.now()>=deadline){
+    if(audio.paused){ resetSleep(); return; }
+    let v=1; fading=setInterval(()=>{ v-=0.05; try{audio.volume=Math.max(0,v)}catch(e){}
+      if(v<=0){ clearInterval(fading); fading=null; audio.pause(); try{audio.volume=1}catch(e){} resetSleep(); msg.textContent='おやすみなさい'; } },500);
+  }
+}
+sleepBtn.onclick=()=>{
+  if(fading){ clearInterval(fading); fading=null; try{audio.volume=1}catch(e){} }
+  sleepIdx=(sleepIdx+1)%SLEEP.length; const m=SLEEP[sleepIdx];
+  deadline=m>0?Date.now()+m*60000:null; showSleep();
+  msg.textContent=m===0?'タイマーを切りました':m===-1?'いまの話が終わったら止めます':m+'分後にゆっくり止めます';
+};
+setInterval(()=>{ if(deadline) showSleep(); checkSleep(); },1000);
+
+/* ---- 本棚の目次から開いたとき（#ep1 など）、その話を選んでおく ---- */
+function openFromHash(){ const m=location.hash.match(/^#ep(\d+)$/); if(m && EPISODES[+m[1]]) load(+m[1], false); }
+window.addEventListener('hashchange', openFromHash);
+setTimeout(openFromHash, 200);
+
+/* ---- 文字送り：読み上げの進みぐあいに合わせて、本文を少しずつスクロールする ---- */
+(function(){
+  let userAt=0, lastP=null;
+  ['touchstart','touchmove','wheel','keydown'].forEach(ev=>window.addEventListener(ev,()=>{userAt=Date.now();},{passive:true}));
+  function plen(p){ let n=(p.textContent||'').replace(/\s/g,'').length;
+    p.querySelectorAll('rt').forEach(r=>{ n-=(r.textContent||'').length; }); return Math.max(1,n); }
+  function map(art){
+    if(art._map) return art._map;
+    let tot=0; const ps=[...art.querySelectorAll('p')].map(p=>{const l=plen(p); const o={p,start:tot,len:l}; tot+=l; return o;});
+    return art._map={ps,tot};
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(cur<0 || audio.paused || !audio.duration) return;
+    const art=document.getElementById('ep'+cur); if(!art) return;
+    const m=map(art); if(!m.ps.length) return;
+    const pos=Math.min(.999,audio.currentTime/audio.duration)*m.tot;
+    let it=m.ps[m.ps.length-1];
+    for(const o of m.ps){ if(pos<o.start+o.len){ it=o; break; } }
+    if(lastP!==it.p){ if(lastP) lastP.classList.remove('cur'); it.p.classList.add('cur'); lastP=it.p; }
+    if(Date.now()-userAt<5000) return;          // 指で動かしたあとは、5秒間は自動で送らない
+    const f=(pos-it.start)/it.len;
+    const r=it.p.getBoundingClientRect();
+    const y=window.scrollY + r.top + r.height*f;   // いま読んでいるあたり
+    const want=y - window.innerHeight*0.36;        // 画面の上から3分の1あたりに来るように
+    const d=want-window.scrollY;
+    if(Math.abs(d)>2) window.scrollTo(0, window.scrollY + d*0.06);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
