@@ -109,6 +109,15 @@
   .back,.playall,.readbtn,.player button,.player .msg,.player .time,.list .no,.list .mark,.volnav a,.nextvol a{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
   .book .cover img{transition:opacity .5s}
   .book .cover img.fade{opacity:0}
+
+  /* 右綴じ（本棚で取り出した表紙と同じ）：背は右、紙の小口（ページの厚み）は左 */
+  .book .cover{border-radius:5px 2px 2px 5px; box-shadow:0 0 0 1px rgba(0,0,0,.5), -6px 18px 30px rgba(0,0,0,.6)}
+  .book .rspine{position:absolute; top:0; bottom:0; right:0; width:6.5%; z-index:1;
+    background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(255,255,255,.18) 55%,rgba(0,0,0,.3))}
+  .book .gloss{position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(245deg,rgba(255,255,255,.18),rgba(255,255,255,0) 30%)}
+  .book .edge{top:1.6%; height:96.8%; left:-9px; width:10px; border-radius:3px 0 0 3px;
+    background:repeating-linear-gradient(90deg,#efe5cf 0 1px,#d6c9ad 1px 2px); box-shadow:-2px 2px 6px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -117,7 +126,7 @@
 
   <div class="book" aria-label="谷の道しるべの表紙">
     <div class="edge"></div>
-    <div class="cover"><img id="coverimg" src="images/cover_1.png" alt="谷の道しるべの表紙"></div>
+    <div class="cover"><img id="coverimg" src="images/cover_1.png" alt="谷の道しるべの表紙"><div class="rspine"></div><div class="gloss"></div></div>
   </div>
 
   <div class="series">朗読帖　第九冊</div>
