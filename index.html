@@ -243,6 +243,7 @@ seek.addEventListener('input', ()=>{ if(audio.duration) audio.currentTime = seek
 audio.addEventListener('ended', ()=>{
   if(SLEEP[sleepIdx]===-1){ resetSleep(); playBtn.textContent='▶'; msg.textContent='おやすみなさい'; return; }
   if(continuous && cur < EPISODES.length-1){ load(cur+1,true); }
+  else if(cur < EPISODES.length-1){ playBtn.textContent='▶'; msg.textContent='この話が終わりました。⏭ で次の話へ進めます'; }
   else { playBtn.textContent='▶'; nowttl.textContent=NEXT_MSG; document.getElementById('nextvol').style.display='block'; }
 });
 audio.addEventListener('error', ()=>{
